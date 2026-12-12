@@ -221,9 +221,18 @@
 
         function beginRestPhase() {
             currentPhase = "rest";
-            document.getElementById("workout").textContent = "Rest";
-            document.getElementById("workout-image").setAttribute("src", "#");
-            document.getElementById("workout-image").setAttribute("alt", "Rest");
+            const upcomingWorkout = workouts[workouts.length - 1];
+
+            if (upcomingWorkout) {
+                document.getElementById("workout").textContent = "Rest - Up next: " + upcomingWorkout.name;
+                document.getElementById("workout-image").setAttribute("src", "images/" + upcomingWorkout.image);
+                document.getElementById("workout-image").setAttribute("alt", upcomingWorkout.name);
+            } else {
+                document.getElementById("workout").textContent = "Rest";
+                document.getElementById("workout-image").setAttribute("src", "#");
+                document.getElementById("workout-image").setAttribute("alt", "Rest");
+            }
+
             document.getElementById("timer").textContent = restDuration;
             finishTime = new Date().getTime() + restDuration * 1000;
         }
@@ -253,7 +262,7 @@
                 clearInterval(interval);
 
                 if (currentPhase === "exercise") {
-                    if (restDuration > 0) {
+                    if (restDuration > 0 && workouts.length > 0) {
                         beginRestPhase();
                         interval = setInterval(updateDisplay, 50);
                         return;
