@@ -20,7 +20,7 @@
             border-radius: 10px;
             margin-bottom: 20px;
             height: 200px;
-            opacity: 0;
+            /*opacity: 0;*/
         }
 
         h2 {
@@ -126,36 +126,36 @@
 
     <script>
         const workoutCatalog = [
-            { name: "Jumping Jacks", image: "#" },
-            { name: "Wall Sit", image: "#" },
-            { name: "Push Ups", image: "#" },
-            { name: "Crunches", image: "#" },
-            { name: "Step Up onto Chair", image: "#" },
-            { name: "Squat", image: "#" },
-            { name: "Triceps Dip on Chair", image: "#" },
-            { name: "Plank", image: "#" },
-            { name: "High Knee Running in Place", image: "#" },
-            { name: "Lunge", image: "#" },
-            { name: "Side Plank", image: "#" },
-            { name: "Mountain Climbers", image: "#" },
-            { name: "Bicycle Crunches", image: "#" },
-            { name: "Standing Bicycle Crunches", image: "#" },
-            { name: "Standing Side Crunches", image: "#" },
-            { name: "Pelvic Thrust", image: "#" },
-            { name: "Side Lunges", image: "#" },
-            { name: "One Leg Balance", image: "#" },
-            { name: "Russian Twists", image: "#" },
-            { name: "Backwards Lunge", image: "#" },
-            { name: "Snow Angel", image: "#" },
-            { name: "Leg Rows", image: "#" },
-            { name: "Superman Push-up", image: "#" },
-            { name: "Glute Bridge", image: "#" },
-            { name: "Inchworm", image: "#" },
-            { name: "Bird Dog", image: "#" },
-            { name: "Slow Skater", image: "#" },
-            { name: "Reverse Crunch", image: "#" },
-            { name: "Scissor", image: "#" },
-        ];
+            { name: "Jumping Jacks", image: "jumpingjack.jpeg" },
+            { name: "Wall Sit", image: "wallsit.jpeg" },
+            { name: "Push Ups", image: "pushup.jpeg" },
+            { name: "Crunches", image: "crunch.jpeg" },
+            { name: "Step Up onto Chair", image: "stepup.jpeg" },
+            { name: "Squat", image: "squat.jpeg" },
+            { name: "Triceps Dip on Chair", image: "tricepdip.jpeg" },
+            { name: "Plank", image: "plank.jpeg" },
+            { name: "High Knee Running in Place", image: "highknee.jpeg" },
+            { name: "Lunge", image: "lunge.jpeg" },
+            { name: "Side Plank", image: "sideplank.jpeg" },
+            { name: "Mountain Climbers", image: "mountainclimber.jpeg" },
+            { name: "Bicycle Crunches", image: "bicyclecrunches.jpeg" },
+            { name: "Standing Bicycle Crunches", image: "standingbicyclecrunch.jpeg" },
+            { name: "Standing Side Crunches", image: "standingsidecrunch.jpeg" },
+            { name: "Pelvic Thrust", image: "pelvicthrust.jpeg" },
+            { name: "Side Lunges", image: "sidelunges.jpeg" },
+            { name: "One Leg Balance", image: "onelegbalance.jpeg" },
+            { name: "Russian Twists", image: "russiantwist.jpeg" },
+            { name: "Backwards Lunge", image: "backwardslunge.jpeg" },
+            { name: "Snow Angel", image: "snowangel.jpeg" },
+            { name: "Leg Rows", image: "legrows.jpeg" },
+            { name: "Superman Push-up", image: "superman.jpeg" },
+            { name: "Glute Bridge", image: "glutebridge.jpeg" },
+            { name: "Inchworm", image: "inchworm.jpeg" },
+            { name: "Bird Dog", image: "birddog.jpeg" },
+            { name: "Slow Skater", image: "slowskater.jpeg" },
+            { name: "Reverse Crunch", image: "reversecrunch.jpeg" },
+            { name: "Scissor", image: "scissor.jpeg" },
+        ]
 
         let workoutCount = 12;
         let activityDuration = 30;
@@ -221,9 +221,18 @@
 
         function beginRestPhase() {
             currentPhase = "rest";
-            document.getElementById("workout").textContent = "Rest";
-            document.getElementById("workout-image").setAttribute("src", "#");
-            document.getElementById("workout-image").setAttribute("alt", "Rest");
+            const upcomingWorkout = workouts[workouts.length - 1];
+
+            if (upcomingWorkout) {
+                document.getElementById("workout").textContent = "Rest - Up next: " + upcomingWorkout.name;
+                document.getElementById("workout-image").setAttribute("src", "images/" + upcomingWorkout.image);
+                document.getElementById("workout-image").setAttribute("alt", upcomingWorkout.name);
+            } else {
+                document.getElementById("workout").textContent = "Rest";
+                document.getElementById("workout-image").setAttribute("src", "#");
+                document.getElementById("workout-image").setAttribute("alt", "Rest");
+            }
+
             document.getElementById("timer").textContent = restDuration;
             finishTime = new Date().getTime() + restDuration * 1000;
         }
@@ -253,7 +262,7 @@
                 clearInterval(interval);
 
                 if (currentPhase === "exercise") {
-                    if (restDuration > 0) {
+                    if (restDuration > 0 && workouts.length > 0) {
                         beginRestPhase();
                         interval = setInterval(updateDisplay, 50);
                         return;
